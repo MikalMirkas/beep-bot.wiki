@@ -8,14 +8,15 @@ There are two parts to every command file:
 .run contains your logic for the command. It should always terminate with a message being sent, to confirm that the command was accepted.
 ```
 exports.run = (client, message, args) => {
-	message.channel.send("this is a test");
+	message.reply("this is a test");
 }
 ```
 ## .command
 
-.command contains an object with the name of the command.
+.command contains an object with some data of the command.
 ```
 exports.command = {
-    "name": 'nameHere'
+    "alias": "imageboard",
+    "description": "Returns an SFW image from a booru."
 }
 ```
