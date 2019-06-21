@@ -11,6 +11,22 @@ exports.run = (client, message, args) => {
 	message.reply("this is a test");
 }
 ```
+
+A generic template for new commands is as follows:
+
+```
+exports.run = async (client, message, args) => {
+    const arguments = require('yargs-parser')(args, {
+        alias: {
+            //arg stuff here
+        }
+    });
+
+    message.channel.startTyping();
+    //stuff here
+    message.channel.stopTyping();
+```
+
 ## .command
 
 .command contains an object with some data of the command.
